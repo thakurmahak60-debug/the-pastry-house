@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  
+  --color-brand-cream: #FDFCF8;
+  --color-brand-ivory: #FFFFFF;
+  --color-brand-beige: #F9F7F2;
+  --color-brand-espresso: #1C110D;
+  --color-brand-chocolate: #2A1B15;
+  --color-brand-burgundy: #600E16;
+  --color-brand-wine: #600E16;
+  --color-brand-pink: #E8B4B8;
+  --color-brand-lavender: #DCD3E5;
+  --color-brand-blue: #D0E1F9;
+  --color-brand-butter: #F9E8B2;
+  --color-brand-gold: #C5A059;
+}
+
+@layer base {
+  body {
+    background-color: #FDFCF8;
+    color: #1C110D;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-heading {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFCF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5C8B8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #600E16;
+}
+
+/* Smooth Image hover effects */
+.editorial-img-zoom {
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+}
+.editorial-card:hover .editorial-img-zoom {
+  transform: scale(1.05);
+}
+
+/* Subtle keyframe animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+
